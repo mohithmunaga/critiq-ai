@@ -1,0 +1,139 @@
+{
+  "evaluated_at": "2026-12-15T10:54:28Z",
+  "test_set_size": 25000,
+  "dataset_audit": {
+    "raw_total_reviews": 50000,
+    "raw_train_reviews": 25000,
+    "raw_test_reviews": 25000,
+    "missing_values_removed": 0,
+    "intra_train_duplicates_removed": 98,
+    "intra_test_duplicates_detected": 201,
+    "train_test_exact_overlap_detected": 123,
+    "final_train_reviews": 24902,
+    "final_test_reviews": 25000
+  },
+  "best_accuracy_model": "distilbert",
+  "fastest_inference_model": "logistic_regression",
+  "models": {
+    "logistic_regression": {
+      "available": true,
+      "model_key": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "subtitle": "TF-IDF + Linear Classifier",
+      "category": "Classical ML",
+      "framework": "Scikit-learn",
+      "training_duration_sec": 16.564,
+      "inference_latency_ms": 1.422,
+      "batch_eval_sec": 9.472,
+      "model_size_mb": 0.95,
+      "val_accuracy": 0.896,
+      "config": {
+        "max_features": 50000,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "C": 1.5,
+        "max_iter": 1000,
+        "sublinear_tf": true
+      },
+      "accuracy": 0.903,
+      "precision": 0.9,
+      "recall": 0.9067,
+      "f1_score": 0.9033,
+      "roc_auc": 0.9651,
+      "confusion_matrix": [
+        [
+          11240,
+          1260
+        ],
+        [
+          1166,
+          11334
+        ]
+      ],
+      "test_samples": 25000
+    },
+    "lstm": {
+      "available": true,
+      "model_key": "lstm",
+      "display_name": "LSTM",
+      "subtitle": "Embedding + Recurrent Neural Net",
+      "category": "Deep Learning",
+      "framework": "TensorFlow / Keras",
+      "training_duration_sec": 167.99,
+      "epochs_trained": 7,
+      "inference_latency_ms": 85.972,
+      "batch_eval_sec": 11.735,
+      "model_size_mb": 18.29,
+      "val_accuracy": 0.8756,
+      "total_params": 995137,
+      "config": {
+        "vocab_size": 15000,
+        "max_sequence_length": 256,
+        "embedding_dim": 64,
+        "lstm_units": 64,
+        "dropout_rate": 0.5,
+        "batch_size": 128,
+        "learning_rate": 0.0005,
+        "patience": 2
+      },
+      "accuracy": 0.8564,
+      "precision": 0.8787,
+      "recall": 0.8269,
+      "f1_score": 0.852,
+      "roc_auc": 0.933,
+      "confusion_matrix": [
+        [
+          11073,
+          1427
+        ],
+        [
+          2164,
+          10336
+        ]
+      ],
+      "test_samples": 25000
+    },
+    "distilbert": {
+      "available": true,
+      "model_key": "distilbert",
+      "display_name": "DistilBERT",
+      "subtitle": "Fine-Tuned Transformer",
+      "category": "Transformer NLP",
+      "framework": "Hugging Face / PyTorch",
+      "device": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+      "training_duration_sec": 1015.019,
+      "epochs_trained": 3,
+      "inference_latency_ms": 14.76,
+      "batch_eval_sec": 65.913,
+      "model_size_mb": 256.11,
+      "val_accuracy": 0.9133,
+      "total_params": 66955010,
+      "config": {
+        "model_name": "distilbert-base-uncased",
+        "max_length": 256,
+        "batch_size": 32,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1
+      },
+      "accuracy": 0.913,
+      "precision": 0.8982,
+      "recall": 0.9314,
+      "f1_score": 0.9145,
+      "roc_auc": 0.9726,
+      "confusion_matrix": [
+        [
+          11181,
+          1319
+        ],
+        [
+          857,
+          11643
+        ]
+      ],
+      "test_samples": 25000
+    }
+  }
+}

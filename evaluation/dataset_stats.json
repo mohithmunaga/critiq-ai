@@ -1,0 +1,314 @@
+{
+  "dataset_name": "IMDB Movie Reviews (aclImdb v1)",
+  "audit": {
+    "raw_total_reviews": 50000,
+    "raw_train_reviews": 25000,
+    "raw_test_reviews": 25000,
+    "missing_values_removed": 0,
+    "intra_train_duplicates_removed": 98,
+    "intra_test_duplicates_detected": 201,
+    "train_test_exact_overlap_detected": 123,
+    "final_train_reviews": 24902,
+    "final_test_reviews": 25000
+  },
+  "total_reviews_raw": 50000,
+  "total_reviews_processed": 49902,
+  "train_reviews": 24902,
+  "test_reviews": 25000,
+  "positive_count": 24971,
+  "negative_count": 24931,
+  "train_positive_count": 12471,
+  "train_negative_count": 12431,
+  "test_positive_count": 12500,
+  "test_negative_count": 12500,
+  "length_stats": {
+    "avg_words": 228.97,
+    "median_words": 172.0,
+    "p90_words": 447.0,
+    "min_words": 4,
+    "max_words": 2459,
+    "avg_chars": 1287.4,
+    "avg_words_positive": 230.73,
+    "avg_words_negative": 227.21
+  },
+  "length_distribution": {
+    "labels": [
+      "1-50",
+      "51-100",
+      "101-150",
+      "151-200",
+      "201-300",
+      "301-500",
+      "501-1000",
+      "1000+"
+    ],
+    "positive": [
+      651,
+      2698,
+      6812,
+      4673,
+      4532,
+      3540,
+      2034,
+      31
+    ],
+    "negative": [
+      523,
+      2317,
+      6974,
+      4986,
+      4767,
+      3610,
+      1739,
+      15
+    ]
+  },
+  "top_words": {
+    "overall": [
+      {
+        "word": "it's",
+        "count": 33454
+      },
+      {
+        "word": "good",
+        "count": 29704
+      },
+      {
+        "word": "story",
+        "count": 22979
+      },
+      {
+        "word": "bad",
+        "count": 18438
+      },
+      {
+        "word": "great",
+        "count": 18124
+      },
+      {
+        "word": "people",
+        "count": 17830
+      },
+      {
+        "word": "don't",
+        "count": 16834
+      },
+      {
+        "word": "make",
+        "count": 15866
+      },
+      {
+        "word": "way",
+        "count": 15617
+      },
+      {
+        "word": "movies",
+        "count": 15285
+      },
+      {
+        "word": "characters",
+        "count": 14421
+      },
+      {
+        "word": "think",
+        "count": 14319
+      },
+      {
+        "word": "watch",
+        "count": 13921
+      },
+      {
+        "word": "films",
+        "count": 13740
+      },
+      {
+        "word": "seen",
+        "count": 13357
+      },
+      {
+        "word": "character",
+        "count": 13311
+      },
+      {
+        "word": "love",
+        "count": 12947
+      },
+      {
+        "word": "plot",
+        "count": 12939
+      },
+      {
+        "word": "acting",
+        "count": 12833
+      },
+      {
+        "word": "life",
+        "count": 12784
+      }
+    ],
+    "positive": [
+      {
+        "word": "it's",
+        "count": 16721
+      },
+      {
+        "word": "good",
+        "count": 15012
+      },
+      {
+        "word": "great",
+        "count": 12954
+      },
+      {
+        "word": "story",
+        "count": 12869
+      },
+      {
+        "word": "love",
+        "count": 8669
+      },
+      {
+        "word": "people",
+        "count": 8549
+      },
+      {
+        "word": "best",
+        "count": 8498
+      },
+      {
+        "word": "life",
+        "count": 8051
+      },
+      {
+        "word": "way",
+        "count": 7856
+      },
+      {
+        "word": "films",
+        "count": 7592
+      },
+      {
+        "word": "think",
+        "count": 7202
+      },
+      {
+        "word": "characters",
+        "count": 7094
+      },
+      {
+        "word": "movies",
+        "count": 6990
+      },
+      {
+        "word": "seen",
+        "count": 6754
+      },
+      {
+        "word": "watch",
+        "count": 6722
+      },
+      {
+        "word": "character",
+        "count": 6661
+      },
+      {
+        "word": "don't",
+        "count": 6646
+      },
+      {
+        "word": "make",
+        "count": 6535
+      },
+      {
+        "word": "little",
+        "count": 6454
+      },
+      {
+        "word": "man",
+        "count": 6369
+      }
+    ],
+    "negative": [
+      {
+        "word": "it's",
+        "count": 16733
+      },
+      {
+        "word": "bad",
+        "count": 14693
+      },
+      {
+        "word": "good",
+        "count": 14692
+      },
+      {
+        "word": "don't",
+        "count": 10188
+      },
+      {
+        "word": "story",
+        "count": 10110
+      },
+      {
+        "word": "make",
+        "count": 9331
+      },
+      {
+        "word": "people",
+        "count": 9281
+      },
+      {
+        "word": "movies",
+        "count": 8295
+      },
+      {
+        "word": "plot",
+        "count": 8180
+      },
+      {
+        "word": "acting",
+        "count": 8059
+      },
+      {
+        "word": "way",
+        "count": 7761
+      },
+      {
+        "word": "characters",
+        "count": 7327
+      },
+      {
+        "word": "watch",
+        "count": 7199
+      },
+      {
+        "word": "think",
+        "count": 7117
+      },
+      {
+        "word": "did",
+        "count": 6988
+      },
+      {
+        "word": "better",
+        "count": 6720
+      },
+      {
+        "word": "know",
+        "count": 6708
+      },
+      {
+        "word": "character",
+        "count": 6650
+      },
+      {
+        "word": "seen",
+        "count": 6603
+      },
+      {
+        "word": "films",
+        "count": 6148
+      }
+    ]
+  }
+}

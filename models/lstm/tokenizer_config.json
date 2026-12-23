@@ -1,0 +1,7 @@
+{
+  "vocab_size": 15000,
+  "max_sequence_length": 256,
+  "oov_token": "<OOV>",
+  "total_discovered_tokens": 77698,
+  "effective_vocab_size": 15000
+}

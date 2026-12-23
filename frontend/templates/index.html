@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CritiQ AI — Sentiment Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script src="{{ url_for('static', filename='vendor/three.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/gsap.min.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Frosted Global Navigation Bar -->
+  <header class="global-nav">
+    <div class="nav-inner">
+      <a href="#overview" class="nav-brand" data-goto="overview" aria-label="CritiQ AI Home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M7.5 14.5C8.8 11 10.2 9.5 12 9.5C13.8 9.5 15.2 11 16.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="7.5" r="1.1" fill="#0071e3"/>
+        </svg>
+        <span>CritiQ AI</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <button class="nav-item active" data-page="overview">Overview</button>
+        <button class="nav-item" data-page="studio">Studio</button>
+        <button class="nav-item" data-page="comparison">Compare</button>
+        <button class="nav-item" data-page="analytics">Analytics</button>
+        <button class="nav-item" data-page="explainability">Explainability</button>
+        <button class="nav-item" data-page="history">History</button>
+        <button class="nav-item" data-page="about">Models</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="status-badge" title="Loaded Models">
+          <span class="status-dot" id="global-health-dot"></span>
+          <span id="global-health-label">Checking...</span>
+        </div>
+        <button class="pill-btn pill-blue pill-sm" id="quick-studio-btn">Analyze</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+          <svg class="ico" viewBox="0 0 20 20" fill="none"><path d="M3 6.5H17M3 13.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Storefront Sub-Banner -->
+  <div class="ribbon-bar">
+    <div class="ribbon-inner">
+      <span id="page-subtitle">Trained on 24,902 clean IMDB reviews and evaluated on 25,000 held-out test reviews.</span>
+      <a href="#comparison" class="ribbon-link" data-goto="comparison">View full benchmark &rsaquo;</a>
+    </div>
+  </div>
+
+  <main class="store-container">
+    <!-- PAGE 1: OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="hero-showcase">
+        <div class="hero-text">
+          <span class="eyebrow">CritiQ AI Pro</span>
+          <h1 class="hero-title">Three NLP eras.<br />One fair test.</h1>
+          <p class="hero-desc">
+            Compare Classical TF-IDF Logistic Regression, Deep Learning LSTM, and Fine-Tuned DistilBERT on the exact same 25,000 IMDB movie reviews.
+          </p>
+          <div class="hero-buttons">
+            <button class="pill-btn pill-blue" data-goto="studio">Try Analysis Studio</button>
+            <button class="link-btn" data-goto="comparison">Compare models &rsaquo;</button>
+          </div>
+          <div class="hero-chips">
+            <span class="spec-pill">Logistic Regression</span>
+            <span class="spec-pill">Keras LSTM</span>
+            <span class="spec-pill">DistilBERT GPU</span>
+          </div>
+        </div>
+
+        <div class="hero-stage-3d" id="hero-stage-3d">
+          <canvas id="hero-3d-canvas" aria-label="Interactive 3D Sentiment Constellation"></canvas>
+
+          <!-- Top minimal HUD -->
+          <div class="stage-hud-top">
+            <div class="stage-status-pill" id="core-mood-label">
+              <span class="stage-status-dot" id="stage-status-dot"></span>
+              <span id="stage-status-text">Benchmark Space &middot; Drag to orbit</span>
+            </div>
+            <button type="button" class="stage-icon-btn" id="stage-reset-btn" title="Reset view &amp; benchmark mode" aria-label="Reset 3D observatory">
+              <svg viewBox="0 0 20 20" fill="none" class="ico-sm"><path d="M16.2 10A6.2 6.2 0 1 1 14.3 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14.4 2.8V5.7H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <!-- 3D-projected floating labels layer -->
+          <div class="stage-overlay-layer" id="stage-overlay-layer" aria-hidden="false">
+            <span class="pole-tag pole-neg" id="pole-tag-neg">&minus; Negative</span>
+            <span class="pole-tag pole-pos" id="pole-tag-pos">+ Positive</span>
+
+            <button type="button" class="node-tag node-lr" id="node-tag-lr" data-node="logistic_regression" title="Inspect Logistic Regression">
+              <span class="node-dot"></span>
+              <span class="node-name">LR</span>
+              <span class="node-score" id="node-score-lr">90.3%</span>
+            </button>
+            <button type="button" class="node-tag node-lstm" id="node-tag-lstm" data-node="lstm" title="Inspect LSTM">
+              <span class="node-dot"></span>
+              <span class="node-name">LSTM</span>
+              <span class="node-score" id="node-score-lstm">85.6%</span>
+            </button>
+            <button type="button" class="node-tag node-bert" id="node-tag-bert" data-node="distilbert" title="Inspect DistilBERT">
+              <span class="node-dot"></span>
+              <span class="node-name">DistilBERT</span>
+              <span class="node-score" id="node-score-bert">91.3%</span>
+            </button>
+          </div>
+
+          <!-- Bottom interactive quick-test dock -->
+          <div class="stage-dock">
+            <div class="stage-chips" role="group" aria-label="Quick sentiment probes">
+              <button type="button" class="mini-probe" data-probe="An unforgettable masterpiece with brilliant acting and breathtaking direction.">Genius</button>
+              <button type="button" class="mini-probe" data-probe="Painfully boring, terrible writing, and a complete waste of two hours.">Awful</button>
+              <button type="button" class="mini-probe" data-probe="Stunning visuals and great music, though the plot dragged and the ending fell flat.">Mixed</button>
+            </div>
+            <form class="stage-input-row" id="stage-probe-form" autocomplete="off">
+              <input
+                type="text"
+                id="stage-probe-input"
+                class="stage-input"
+                maxlength="500"
+                placeholder="Test a phrase live across all 3 models..."
+                aria-label="Test a review phrase live"
+              />
+              <button type="submit" class="stage-send-btn" id="stage-send-btn" aria-label="Run live comparison">
+                <svg viewBox="0 0 20 20" fill="none" class="ico-sm"><path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple Bento Metrics Row -->
+      <div class="bento-4">
+        <div class="store-card tilt-card" data-tilt>
+          <div class="card-top-row">
+            <span class="card-eyebrow">Peak Accuracy</span>
+            <svg class="ico gray-ico" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L12.3 7.2L17.5 7.9L13.7 11.6L14.6 16.8L10 14.3L5.4 16.8L6.3 11.6L2.5 7.9L7.7 7.2L10 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="big-stat" id="kpi-best-acc">—</div>
+          <div class="stat-caption" id="kpi-best-model">Evaluating...</div>
+        </div>
+
+        <div class="store-card tilt-card" data-tilt>
+          <div class="card-top-row">
+            <span class="card-eyebrow">Fastest Inference</span>
+            <svg class="ico gray-ico" viewBox="0 0 20 20" fill="none"><path d="M11 2.5L4.5 11H10L9 17.5L15.5 9H10L11 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="big-stat" id="kpi-fastest-lat">—</div>
+          <div class="stat-caption" id="kpi-fastest-model">Single review</div>
+        </div>
+
+        <div class="store-card tilt-card" data-tilt>
+          <div class="card-top-row">
+            <span class="card-eyebrow">IMDB Corpus</span>
+            <svg class="ico gray-ico" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="5.5" rx="6" ry="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M4 5.5V14.5C4 15.7 6.7 16.7 10 16.7C13.3 16.7 16 15.7 16 14.5V5.5" stroke="currentColor" stroke-width="1.4"/></svg>
+          </div>
+          <div class="big-stat" id="kpi-total-reviews">50,000</div>
+          <div class="stat-caption" id="kpi-split-info">24,902 train / 25,000 test</div>
+        </div>
+
+        <div class="store-card tilt-card" data-tilt>
+          <div class="card-top-row">
+            <span class="card-eyebrow">Saved Runs</span>
+            <svg class="ico gray-ico" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 6.5V10L12.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="big-stat" id="kpi-history-count">0</div>
+          <div class="stat-caption" id="kpi-history-breakdown">SQLite history</div>
+        </div>
+      </div>
+
+      <div class="bento-2-1">
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h2>Performance at a glance.</h2>
+              <p class="card-sub">Accuracy, F1-Score, and ROC-AUC on 25,000 held-out test reviews.</p>
+            </div>
+            <button class="link-btn" data-goto="comparison">Full breakdown &rsaquo;</button>
+          </div>
+          <div class="chart-box tall">
+            <canvas id="overviewBenchmarkChart"></canvas>
+          </div>
+        </div>
+
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h2>Ready to run.</h2>
+              <p class="card-sub">Active models &amp; hardware</p>
+            </div>
+          </div>
+          <div class="readiness-stack" id="overview-readiness-list"></div>
+          <div class="info-callout">
+            <svg class="ico blue-ico" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L16.5 5.2V10C16.5 13.8 13.8 16.9 10 17.8C6.2 16.9 3.5 13.8 3.5 10V5.2L10 2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M7.5 10.2L9.3 12L12.8 8.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <strong>Zero data leakage</strong>
+              <p>Test examples are strictly isolated from vocabulary fitting, training, and checkpoint selection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: STUDIO -->
+    <section class="page" id="page-studio">
+      <div class="section-heading">
+        <span class="eyebrow">Sentiment Studio</span>
+        <h2>Test any review live.</h2>
+        <p>Run a single model or compare all three side by side in real time.</p>
+      </div>
+
+      <div class="store-card">
+        <div class="card-header">
+          <div class="sample-strip">
+            <button class="chip-pill" data-sample="The movie was absolutely fantastic. The acting and storyline were amazing.">Fantastic Praise</button>
+            <button class="chip-pill" data-sample="An utter waste of two hours. The pacing dragged endlessly, the dialogue felt robotic, and the ending made zero sense.">Harsh Critique</button>
+            <button class="chip-pill" data-sample="While the cinematography was breathtaking and the score unforgettable, the screenplay collapsed in the third act and left me disappointed.">Mixed Nuance</button>
+            <button class="chip-pill" data-sample="I expected another boring sequel, yet it turned out surprisingly heartfelt, witty, and genuinely gripping from start to finish.">Subtle Shift</button>
+          </div>
+          <div class="apple-segment" role="group" aria-label="Prediction mode">
+            <button class="seg-btn active" id="mode-compare-btn" data-mode="compare">Compare All 3</button>
+            <button class="seg-btn" id="mode-single-btn" data-mode="single">Single Model</button>
+          </div>
+        </div>
+
+        <textarea
+          id="studio-textarea"
+          class="apple-textarea"
+          rows="5"
+          maxlength="15000"
+          placeholder="Type or paste a movie review to analyze..."
+        >The movie was absolutely fantastic. The acting and storyline were amazing.</textarea>
+
+        <div class="studio-toolbar">
+          <div class="counter-text">
+            <span id="char-counter">0 / 15,000 chars</span>
+            <span class="dot">&middot;</span>
+            <span id="word-counter">0 words</span>
+          </div>
+
+          <div class="studio-buttons">
+            <div class="hidden" id="single-model-select-wrap">
+              <select id="single-model-select" class="apple-select">
+                <option value="distilbert">DistilBERT (Transformer)</option>
+                <option value="lstm">LSTM (Deep Learning)</option>
+                <option value="logistic_regression">Logistic Regression (TF-IDF)</option>
+              </select>
+            </div>
+            <button class="pill-btn pill-gray" id="studio-clear-btn">Clear</button>
+            <button class="pill-btn pill-gray" id="studio-explain-btn">Explain</button>
+            <button class="pill-btn pill-blue" id="studio-analyze-btn">Analyze Sentiment</button>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="studio-error"></div>
+      </div>
+
+      <div id="studio-results-container" class="studio-results">
+        <div class="empty-card">
+          <h4>Ready when you are.</h4>
+          <p>Click <strong>Analyze Sentiment</strong> to run live inference across all three trained models.</p>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <div class="card-header">
+          <div>
+            <h3>Batch Dataset Upload</h3>
+            <p class="card-sub">Upload a <code>.csv</code> (review/text column) or <code>.txt</code> file (up to 200 reviews).</p>
+          </div>
+        </div>
+        <form id="batch-upload-form" class="batch-row">
+          <input type="file" id="batch-file-input" accept=".csv,.txt" class="file-input" />
+          <select id="batch-model-select" class="apple-select">
+            <option value="logistic_regression">Logistic Regression (Fastest)</option>
+            <option value="lstm">LSTM (Deep Learning)</option>
+            <option value="distilbert">DistilBERT (Highest Accuracy)</option>
+          </select>
+          <button type="submit" class="pill-btn pill-gray" id="batch-submit-btn">Run Batch</button>
+        </form>
+        <div id="batch-results-area" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: COMPARISON -->
+    <section class="page" id="page-comparison">
+      <div class="section-heading">
+        <span class="eyebrow">Benchmark Results</span>
+        <h2>Side-by-side precision.</h2>
+        <p id="comparison-meta-sub">Measured on 25,000 identical held-out IMDB test reviews.</p>
+      </div>
+
+      <div class="store-card">
+        <div class="table-scroll">
+          <table class="apple-table" id="metrics-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Paradigm</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>Train Time</th>
+                <th>Latency</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bento-2">
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Quality Metrics</h3>
+              <p class="card-sub">Accuracy, Precision, Recall, and F1-Score</p>
+            </div>
+            <select id="metric-chart-selector" class="apple-select compact">
+              <option value="all">All Metrics</option>
+              <option value="accuracy">Accuracy</option>
+              <option value="precision">Precision</option>
+              <option value="recall">Recall</option>
+              <option value="f1_score">F1-Score</option>
+            </select>
+          </div>
+          <div class="chart-box">
+            <canvas id="comparisonMetricsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Speed &amp; Footprint</h3>
+              <p class="card-sub">Inference latency, training duration, and model size</p>
+            </div>
+            <select id="speed-chart-selector" class="apple-select compact">
+              <option value="latency">Inference Latency (ms)</option>
+              <option value="training">Training Duration (s)</option>
+              <option value="size">Model Size (MB)</option>
+            </select>
+          </div>
+          <div class="chart-box">
+            <canvas id="comparisonSpeedChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-2-1">
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Confusion Matrices</h3>
+              <p class="card-sub">Held-out test set counts (25,000 reviews)</p>
+            </div>
+          </div>
+          <div class="cm-grid" id="confusion-matrices-grid"></div>
+        </div>
+
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Capability Radar</h3>
+              <p class="card-sub">Five-metric profile</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="comparisonRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ANALYTICS -->
+    <section class="page" id="page-analytics">
+      <div class="section-heading">
+        <span class="eyebrow">Dataset Analytics</span>
+        <h2>50,000 IMDB reviews, profiled.</h2>
+        <p>Actual corpus statistics computed directly from the training and testing splits.</p>
+      </div>
+
+      <div class="bento-4" id="analytics-kpi-grid"></div>
+
+      <div class="bento-2">
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Sentiment Distribution</h3>
+              <p class="card-sub">Positive vs Negative balance</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="analyticsBalanceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Review Length Distribution</h3>
+              <p class="card-sub">Word-count buckets across classes</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="analyticsLengthChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-2-1">
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Most Frequent Words</h3>
+              <p class="card-sub">After HTML stripping and stopword filtering</p>
+            </div>
+            <select id="topwords-filter" class="apple-select compact">
+              <option value="overall">Overall Corpus</option>
+              <option value="positive">Positive Reviews</option>
+              <option value="negative">Negative Reviews</option>
+            </select>
+          </div>
+          <div class="chart-box tall">
+            <canvas id="analyticsTopWordsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="store-card">
+          <div class="card-header">
+            <div>
+              <h3>Preprocessing Audit</h3>
+              <p class="card-sub">Verified split &amp; cleaning counts</p>
+            </div>
+          </div>
+          <div id="dataset-audit-panel" class="audit-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: EXPLAINABILITY -->
+    <section class="page" id="page-explainability">
+      <div class="section-heading">
+        <span class="eyebrow">Explainability</span>
+        <h2>See what moves the needle.</h2>
+        <p id="explain-disclaimer">
+          Model attributions reflect statistical correlations and local gradient sensitivity learned from the IMDB corpus, not guaranteed causal or human reasoning.
+        </p>
+      </div>
+
+      <div class="store-card">
+        <div class="explain-compose">
+          <textarea id="explain-textarea" class="apple-textarea" rows="3" placeholder="Paste any review to inspect word attributions...">The cinematography was stunning and the lead actor gave a brilliant, unforgettable performance, though the middle felt slightly slow.</textarea>
+          <button class="pill-btn pill-blue" id="run-explain-btn">Inspect Attributions</button>
+        </div>
+
+        <div class="bento-2 mt-20">
+          <div class="sub-card">
+            <div class="sub-head">
+              <h4>Logistic Regression (TF-IDF)</h4>
+              <span class="micro-pill" id="lr-explain-meta">Additive weights</span>
+            </div>
+            <div id="lr-local-bars" class="contrib-stack"></div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-head">
+              <h4>DistilBERT (Token Saliency)</h4>
+              <span class="micro-pill" id="bert-explain-meta">Input x Gradient</span>
+            </div>
+            <div id="bert-token-heatmap" class="token-cloud"></div>
+            <div class="saliency-legend">
+              <span class="neg-label">&larr; Negative contribution</span>
+              <span class="pos-label">Positive contribution &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-card">
+        <div class="card-header">
+          <div>
+            <h3>Global TF-IDF Word Drivers</h3>
+            <p class="card-sub">Strongest positive and negative n-grams learned by Logistic Regression</p>
+          </div>
+        </div>
+        <div class="bento-2">
+          <div class="chart-box tall">
+            <canvas id="globalPosWeightsChart"></canvas>
+          </div>
+          <div class="chart-box tall">
+            <canvas id="globalNegWeightsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: HISTORY -->
+    <section class="page" id="page-history">
+      <div class="section-heading">
+        <span class="eyebrow">Prediction History</span>
+        <h2>Your saved analyses.</h2>
+        <p id="history-summary-text">Loading SQLite prediction log...</p>
+      </div>
+
+      <div class="store-card">
+        <div class="card-header ledger-head">
+          <div class="ledger-filters">
+            <input type="search" id="history-search" class="apple-input" placeholder="Search reviews..." />
+            <select id="history-sentiment-filter" class="apple-select">
+              <option value="all">All Sentiments</option>
+              <option value="Positive">Positive</option>
+              <option value="Negative">Negative</option>
+            </select>
+            <select id="history-model-filter" class="apple-select">
+              <option value="all">All Models</option>
+              <option value="logistic_regression">Logistic Regression</option>
+              <option value="lstm">LSTM</option>
+              <option value="distilbert">DistilBERT</option>
+            </select>
+          </div>
+          <button class="pill-btn pill-danger-soft pill-sm" id="clear-history-btn">Clear History</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="apple-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Review</th>
+                <th>Model</th>
+                <th>Sentiment</th>
+                <th>Confidence</th>
+                <th>Latency</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: MODELS (Apple Store "Compare Models" Shelf) -->
+    <section class="page" id="page-about">
+      <div class="section-heading">
+        <span class="eyebrow">Model Lineup</span>
+        <h2>Which model fits your workload?</h2>
+        <p>Three architectures trained on identical IMDB splits and benchmarked on identical hardware.</p>
+      </div>
+
+      <div class="bento-3">
+        <div class="store-card tilt-card lineup-card" data-tilt>
+          <span class="lineup-tag">Generation 1 &middot; Classical ML</span>
+          <h3>Logistic Regression</h3>
+          <p class="lineup-lead">Sub-millisecond speed with exact linear interpretability.</p>
+          <ul class="lineup-specs">
+            <li><strong>Features</strong><span>50,000 sublinear TF-IDF (1–2 n-grams)</span></li>
+            <li><strong>Training</strong><span>16.56 s on CPU</span></li>
+            <li><strong>Test Accuracy</strong><span>90.30% (F1 90.33%)</span></li>
+            <li><strong>Trade-off</strong><span>Bag-of-n-grams misses long-range syntax</span></li>
+          </ul>
+        </div>
+
+        <div class="store-card tilt-card lineup-card" data-tilt>
+          <span class="lineup-tag">Generation 2 &middot; Deep Learning</span>
+          <h3>LSTM Network</h3>
+          <p class="lineup-lead">Sequential recurrent memory trained end-to-end from scratch.</p>
+          <ul class="lineup-specs">
+            <li><strong>Architecture</strong><span>Embedding(15k, 64) &rarr; LSTM(64) &rarr; Dense</span></li>
+            <li><strong>Sequence</strong><span>256 tokens, pre-padded</span></li>
+            <li><strong>Test Accuracy</strong><span>85.64% (F1 85.20%)</span></li>
+            <li><strong>Trade-off</strong><span>No pretrained embeddings; slower CPU step</span></li>
+          </ul>
+        </div>
+
+        <div class="store-card tilt-card lineup-card featured-lineup" data-tilt>
+          <span class="lineup-tag blue-tag">Generation 3 &middot; Transformer</span>
+          <h3>DistilBERT</h3>
+          <p class="lineup-lead">Bidirectional self-attention fine-tuned on RTX 3070 Ti.</p>
+          <ul class="lineup-specs">
+            <li><strong>Backbone</strong><span>distilbert-base-uncased (66.9M params)</span></li>
+            <li><strong>Tokenization</strong><span>WordPiece (max 256 tokens)</span></li>
+            <li><strong>Test Accuracy</strong><span>91.30% (F1 91.45%, AUC 0.9726)</span></li>
+            <li><strong>Strength</strong><span>Resolves negation, contrast, and nuance</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="store-card mt-20">
+        <h3>Fair Evaluation Methodology</h3>
+        <p class="card-sub" style="margin-top:6px;max-width:78ch;">
+          Every model is trained strictly on the IMDB 25,000-review training split (with 98 intra-train duplicates removed and a 10% stratified validation holdout at seed 42) and evaluated on the identical 25,000 held-out test reviews.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="store-footer">
+    <div class="footer-inner">
+      <span>CritiQ AI &mdash; Classical ML, Deep Learning &amp; Transformer Benchmark</span>
+      <span>IMDB 50,000 Movie Reviews Dataset</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/scene3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

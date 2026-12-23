@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Keras runtime cache (trained models in models/ are tracked via Git LFS)
+.keras/
+
+# Downloaded datasets (regenerable via preprocessing/dataset_loader.py)
+datasets/
+
+# Local runtime database
+database/*.db
+database/*.db-journal
+database/*.db-shm
+database/*.db-wal
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

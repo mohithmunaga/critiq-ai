@@ -1,0 +1,209 @@
+{
+  "model": "logistic_regression",
+  "vocabulary_size": 50000,
+  "intercept": 0.30087,
+  "top_positive_features": [
+    {
+      "term": "great",
+      "weight": 7.81721
+    },
+    {
+      "term": "excellent",
+      "weight": 6.41974
+    },
+    {
+      "term": "perfect",
+      "weight": 5.29062
+    },
+    {
+      "term": "wonderful",
+      "weight": 5.09621
+    },
+    {
+      "term": "amazing",
+      "weight": 4.32079
+    },
+    {
+      "term": "the best",
+      "weight": 4.27551
+    },
+    {
+      "term": "best",
+      "weight": 4.1356
+    },
+    {
+      "term": "fun",
+      "weight": 3.98851
+    },
+    {
+      "term": "today",
+      "weight": 3.86946
+    },
+    {
+      "term": "loved",
+      "weight": 3.79293
+    },
+    {
+      "term": "love",
+      "weight": 3.65509
+    },
+    {
+      "term": "superb",
+      "weight": 3.52054
+    },
+    {
+      "term": "brilliant",
+      "weight": 3.48729
+    },
+    {
+      "term": "favorite",
+      "weight": 3.46669
+    },
+    {
+      "term": "enjoyed",
+      "weight": 3.36523
+    },
+    {
+      "term": "well",
+      "weight": 3.27201
+    },
+    {
+      "term": "beautiful",
+      "weight": 3.24123
+    },
+    {
+      "term": "highly",
+      "weight": 3.16552
+    },
+    {
+      "term": "bit",
+      "weight": 3.16442
+    },
+    {
+      "term": "enjoyable",
+      "weight": 3.15051
+    },
+    {
+      "term": "is great",
+      "weight": 3.1388
+    },
+    {
+      "term": "both",
+      "weight": 3.13197
+    },
+    {
+      "term": "fantastic",
+      "weight": 3.07395
+    },
+    {
+      "term": "still",
+      "weight": 3.04527
+    },
+    {
+      "term": "definitely",
+      "weight": 3.04262
+    }
+  ],
+  "top_negative_features": [
+    {
+      "term": "bad",
+      "weight": -8.52679
+    },
+    {
+      "term": "worst",
+      "weight": -8.17715
+    },
+    {
+      "term": "awful",
+      "weight": -6.87036
+    },
+    {
+      "term": "the worst",
+      "weight": -6.49279
+    },
+    {
+      "term": "boring",
+      "weight": -6.3977
+    },
+    {
+      "term": "poor",
+      "weight": -5.84659
+    },
+    {
+      "term": "waste",
+      "weight": -5.70812
+    },
+    {
+      "term": "terrible",
+      "weight": -5.13361
+    },
+    {
+      "term": "nothing",
+      "weight": -4.86051
+    },
+    {
+      "term": "worse",
+      "weight": -4.65005
+    },
+    {
+      "term": "dull",
+      "weight": -4.55758
+    },
+    {
+      "term": "no",
+      "weight": -4.51716
+    },
+    {
+      "term": "poorly",
+      "weight": -4.39261
+    },
+    {
+      "term": "horrible",
+      "weight": -4.23436
+    },
+    {
+      "term": "stupid",
+      "weight": -4.23422
+    },
+    {
+      "term": "unfortunately",
+      "weight": -4.13012
+    },
+    {
+      "term": "annoying",
+      "weight": -3.98085
+    },
+    {
+      "term": "disappointing",
+      "weight": -3.80253
+    },
+    {
+      "term": "ridiculous",
+      "weight": -3.78872
+    },
+    {
+      "term": "disappointment",
+      "weight": -3.70117
+    },
+    {
+      "term": "mess",
+      "weight": -3.68874
+    },
+    {
+      "term": "lame",
+      "weight": -3.64345
+    },
+    {
+      "term": "script",
+      "weight": -3.59599
+    },
+    {
+      "term": "at all",
+      "weight": -3.56038
+    },
+    {
+      "term": "waste of",
+      "weight": -3.52794
+    }
+  ]
+}

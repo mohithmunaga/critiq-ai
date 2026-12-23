@@ -1,0 +1,38 @@
+{
+  "model_key": "lstm",
+  "display_name": "LSTM (Keras Deep Learning)",
+  "framework": "tensorflow/keras",
+  "device": "CPU",
+  "training_duration_sec": 167.99,
+  "epochs_configured": 8,
+  "epochs_trained": 7,
+  "best_epoch": 5,
+  "best_val_loss": 0.3113,
+  "best_val_accuracy": 0.8756,
+  "train_samples": 22411,
+  "val_samples": 2491,
+  "effective_vocab_size": 15000,
+  "total_params": 995137,
+  "model_size_bytes": 19173760,
+  "config": {
+    "vocab_size": 15000,
+    "max_sequence_length": 256,
+    "embedding_dim": 64,
+    "lstm_units": 64,
+    "dropout_rate": 0.5,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "patience": 2
+  },
+  "dataset_audit": {
+    "raw_total_reviews": 50000,
+    "raw_train_reviews": 25000,
+    "raw_test_reviews": 25000,
+    "missing_values_removed": 0,
+    "intra_train_duplicates_removed": 98,
+    "intra_test_duplicates_detected": 201,
+    "train_test_exact_overlap_detected": 123,
+    "final_train_reviews": 24902,
+    "final_test_reviews": 25000
+  }
+}

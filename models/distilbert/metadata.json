@@ -1,0 +1,35 @@
+{
+  "model_key": "distilbert",
+  "display_name": "DistilBERT (Transformer)",
+  "framework": "huggingface/pytorch",
+  "device": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "training_duration_sec": 1015.019,
+  "epochs_configured": 3,
+  "epochs_trained": 3,
+  "best_epoch": 2,
+  "best_val_loss": 0.2396,
+  "best_val_accuracy": 0.9133,
+  "train_samples": 22411,
+  "val_samples": 2491,
+  "total_params": 66955010,
+  "model_size_bytes": 268545543,
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 256,
+    "batch_size": 32,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1
+  },
+  "dataset_audit": {
+    "raw_total_reviews": 50000,
+    "raw_train_reviews": 25000,
+    "raw_test_reviews": 25000,
+    "missing_values_removed": 0,
+    "intra_train_duplicates_removed": 98,
+    "intra_test_duplicates_detected": 201,
+    "train_test_exact_overlap_detected": 123,
+    "final_train_reviews": 24902,
+    "final_test_reviews": 25000
+  }
+}
