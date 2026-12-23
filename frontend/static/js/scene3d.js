@@ -82,11 +82,11 @@ window.Sentiment3D = (() => {
     lastX: 0,
     lastY: 0,
     rotX: 0.14,
-    rotY: -0.18,
+    rotY: 0.06,
     velX: 0,
     velY: 0,
     targetRotX: 0.14,
-    targetRotY: -0.18,
+    targetRotY: 0.06,
   };
 
   const AXIS_HALF = 1.9;
@@ -332,8 +332,8 @@ window.Sentiment3D = (() => {
     });
 
     projectedItems = [
-      { id: "pole-tag-neg", localPos: new THREE.Vector3(-AXIS_HALF - 0.16, -0.34, 0), kind: "pole" },
-      { id: "pole-tag-pos", localPos: new THREE.Vector3(AXIS_HALF + 0.16, -0.34, 0), kind: "pole" },
+      { id: "pole-tag-neg", localPos: new THREE.Vector3(-AXIS_HALF - 0.02, -0.34, 0), kind: "pole" },
+      { id: "pole-tag-pos", localPos: new THREE.Vector3(AXIS_HALF + 0.02, -0.34, 0), kind: "pole" },
     ];
   }
 
@@ -465,7 +465,7 @@ window.Sentiment3D = (() => {
     if (state.tgtCoreColor) state.tgtCoreColor.setHex(COLORS.neutral);
     if (state.tgtParticleColor) state.tgtParticleColor.setHex(COLORS.neutral);
     drag.targetRotX = 0.14;
-    drag.targetRotY = -0.18;
+    drag.targetRotY = 0.06;
 
     Object.values(modelNodes).forEach((node) => {
       node.tgtColor.setHex(node.meta.baseColor);
@@ -609,7 +609,10 @@ window.Sentiment3D = (() => {
       drag.velX *= 0.92;
       drag.velY *= 0.92;
       if (state.mode === "benchmark") {
-        drag.targetRotY += 0.0014 * state.speed;
+        // Gentle architectural sway keeps - Negative left and + Positive right until dragged
+        if (Math.abs(drag.velY) < 0.0005 && Math.abs(drag.targetRotY) < 0.35) {
+          drag.targetRotY += (Math.sin(t * 0.35) * 0.14 - drag.targetRotY) * 0.02;
+        }
       } else if (state.mode === "analyzing") {
         drag.targetRotY += 0.008 * state.speed;
       }
